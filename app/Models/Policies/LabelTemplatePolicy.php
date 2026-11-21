@@ -6,9 +6,18 @@ namespace Modules\Labeling\Models\Policies;
 
 use Modules\User\Models\Policies\UserBasePolicy;
 use Modules\Xot\Contracts\UserContract;
+use Modules\Xot\Models\Policies\Concerns\DeniesUndeclaredFilamentAbilities;
+use Modules\Xot\Models\Policies\Concerns\RequiresOperationalPermissions;
 
+/**
+ * Le abilita' Filament non dichiarate (eliminazione massiva, replica, riordino, ...) sono negate
+ * ({@see DeniesUndeclaredFilamentAbilities}).
+ */
 class LabelTemplatePolicy extends UserBasePolicy
 {
+    use DeniesUndeclaredFilamentAbilities;
+    use RequiresOperationalPermissions;
+
     public function viewAny(UserContract $user): bool
     {
         return $user->hasPermissionTo('label_template.viewAny');

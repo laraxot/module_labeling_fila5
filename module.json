@@ -1,8 +1,21 @@
 {
     "name": "Labeling",
     "alias": "labeling",
-    "description": "Etichettatura generica: identificatori (QR, barcode, RFID, NFC), template ZPL/PDF, stampanti e storico stampe per qualunque modello Labelable",
-    "keywords": ["labeling", "qr", "barcode", "rfid", "nfc", "zpl", "label"],
+    "description": "Modulo Labeling per Laraxot: identificatori QR, barcode, RFID e NFC, template etichette ZPL/PDF, stampanti e storico stampe.",
+    "keywords": [
+        "labeling",
+        "qr-code",
+        "barcode",
+        "rfid",
+        "nfc",
+        "zpl",
+        "printing",
+        "laravel",
+        "laravel-module",
+        "filament",
+        "laraxot",
+        "php"
+    ],
     "priority": 0,
     "active": 1,
     "order": 10,
@@ -12,7 +25,10 @@
     ],
     "aliases": {},
     "files": [],
-    "requires": ["Xot", "User"],
+    "requires": [
+        "Xot",
+        "User"
+    ],
     "minimumCoreVersion": "10.0",
     "phpVersion": "^8.3"
 }

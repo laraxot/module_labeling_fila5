@@ -23,7 +23,7 @@ class LabelRenderException extends LabelingException
         ]));
     }
 
-    public static function qr(\Throwable $previous): self
+    public static function qrCode(\Throwable $previous): self
     {
         return new self((string) __('labeling::exceptions.qr_failed', [
             'reason' => $previous->getMessage(),

@@ -39,7 +39,7 @@ class GenerateQrSvgAction
 
             $svg = (new QRCode($options))->render($payload);
         } catch (\Throwable $e) {
-            throw LabelRenderException::qr($e);
+            throw LabelRenderException::qrCode($e);
         }
 
         Assert::string($svg);

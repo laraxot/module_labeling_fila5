@@ -17,7 +17,10 @@ return [
     'fields' => [
         'type' => ['label' => 'Tipo'],
         'value' => ['label' => 'Valore'],
+        'is_active' => ['label' => 'Stato'],
     ],
+    // Ricerca globale: stato mostrato solo per un identificatore revocato.
+    'global_search' => ['revoked' => 'Revocato'],
     'actions' => [
         'view' => ['label' => 'Dettaglio', 'icon' => 'heroicon-o-eye', 'tooltip' => 'Apri l\'identificatore'],
         'back' => ['label' => 'Indietro', 'tooltip' => 'Torna all\'elenco'],

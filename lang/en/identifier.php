@@ -17,7 +17,10 @@ return [
     'fields' => [
         'type' => ['label' => 'Type'],
         'value' => ['label' => 'Value'],
+        'is_active' => ['label' => 'Status'],
     ],
+    // Global search: status shown only for a revoked identifier.
+    'global_search' => ['revoked' => 'Revoked'],
     'actions' => [
         'view' => ['label' => 'Details', 'icon' => 'heroicon-o-eye', 'tooltip' => 'Open the identifier'],
         'back' => ['label' => 'Back', 'tooltip' => 'Back to the list'],

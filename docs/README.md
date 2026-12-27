@@ -123,6 +123,8 @@ Il pannello è `labeling::admin` e contiene queste Resource:
 
 Le etichette arrivano dai file lang per classe: `{model}.php`, `{model}_form.php`, `{model}_infolist.php`, `{models}.php` ed enum `*_enum.php`, in it ed en.
 
+- **Ricerca globale (`mod+k`):** identificatori per valore (QR, codice a barre, EPC RFID), con il tipo e, se revocato, lo stato. Test: `tests/Feature/IdentifierGlobalSearchTest.php`; regole comuni in [Xot](../../Xot/docs/wiki/filament-panel-features.md#ricerca-globale).
+
 ## Punti di estensione (config `labeling`)
 
 - `labelables`: le classi proposte nei template.

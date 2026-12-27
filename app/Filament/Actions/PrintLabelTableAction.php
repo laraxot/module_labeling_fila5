@@ -17,6 +17,9 @@ use Modules\Xot\Filament\Actions\XotBaseAction;
  * }
  * ```
  *
+ * Nelle tabelle XotBase sta nel menu "⋮" della riga; la lista dove stampare e' il lavoro di tutti i giorni (es. le
+ * unita' di stoccaggio) ne fa l'icona primaria con `->primaryRecordAction()`.
+ *
  * Lang: Modules/Labeling/lang/{locale}/print_label_table.php.
  */
 class PrintLabelTableAction extends XotBaseAction
@@ -28,6 +31,6 @@ class PrintLabelTableAction extends XotBaseAction
         parent::setUp();
 
         $this->configurePrintLabel();
-        $this->iconButton();
+        $this->inRecordActionsMenu();
     }
 }

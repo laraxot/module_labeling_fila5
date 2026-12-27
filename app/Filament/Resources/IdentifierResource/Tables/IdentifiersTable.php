@@ -14,9 +14,8 @@ use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\BaseFilter;
 use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Filters\TernaryFilter;
-use Modules\Labeling\Actions\RevokeIdentifierAction;
 use Modules\Labeling\Enums\IdentifierTypeEnum;
-use Modules\Labeling\Models\Identifier;
+use Modules\Labeling\Filament\Actions\RevokeIdentifierTableAction;
 use Modules\Xot\Filament\Resources\Tables\XotBaseResourceTable;
 
 /**
@@ -54,21 +53,27 @@ class IdentifiersTable extends XotBaseResourceTable
     }
 
     /**
+     * «Vedi» resta l'icona primaria; «Revoca», irreversibile, sta nel menu "⋮" con il modale che ne spiega le
+     * conseguenze (RevokeIdentifierTableAction).
+     *
      * @return array<string, Action|ActionGroup>
      */
     public function getTableActions(): array
     {
         return [
-            'view' => ViewAction::make()->iconButton(),
-            'revoke' => Action::make('revoke')
-                ->icon('heroicon-o-no-symbol')
-                ->color('danger')
-                ->iconButton()
-                ->requiresConfirmation()
-                ->authorize('update')
-                ->visible(static fn (Identifier $record): bool => $record->is_active)
-                ->action(static fn (Identifier $record): Identifier => app(RevokeIdentifierAction::class)->execute($record)),
+            'view' => ViewAction::make(),
+            'revoke' => RevokeIdentifierTableAction::make(),
         ];
+    }
+
+    /**
+     * Sul telefono: valore, tipo ed elemento identificato; date e stato nel dettaglio.
+     *
+     * @return list<string>
+     */
+    protected function getTableMobileColumns(): array
+    {
+        return ['type', 'value', 'identifiable_type'];
     }
 
     /**
